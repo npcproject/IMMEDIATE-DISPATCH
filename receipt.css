@@ -7,6 +7,7 @@
   --muted:#8b8272;       /* 灰棕：次要文字 */
   --line:#cbc0ad;        /* 細分隔線 */
   --stamp:#8a3d2c;       /* 印章紅褐 */
+  --paper:#f5f1e8;       /* 收據圖片／彈窗紙色 */
   --balloon-1:rgba(160,175,200,.18);
   --balloon-2:rgba(222,205,150,.22);
   --balloon-3:rgba(215,170,160,.14);
@@ -147,3 +148,36 @@ p,b,dd,dt,span,h1,h2{overflow-wrap:anywhere}
   .sys__name{font-size:32px}.status__zh{font-size:36px}
   .stamp{width:108px;height:108px}.stamp__zh{font-size:22px}
 }
+
+/* ===== 保存寄件收據（按鈕／彈窗，樣式對應「延後寄出」頁面） ===== */
+.save{text-align:center}
+.btn{
+  display:block;width:100%;padding:16px 12px;background:var(--ink);color:var(--paper);
+  border:1px solid var(--ink);border-radius:2px;font:600 16px var(--f-serif);letter-spacing:.18em;
+  text-align:center;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .2s;
+}
+.btn small{display:block;font:500 10px var(--f-mono);letter-spacing:.26em;opacity:.7;margin-top:2px}
+.btn:hover{background:#4a4036}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(42,33,25,.06)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.fine{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.9;letter-spacing:.06em}
+[hidden]{display:none!important}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(42,33,25,.45);display:flex;align-items:flex-end;justify-content:center}
+.overlay.solid{background:var(--bg);align-items:center}
+.dialog{
+  width:100%;max-width:var(--w);background:var(--paper);border-top:1px solid var(--ink);
+  padding:28px var(--s3) calc(24px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;
+  animation:dlg-up .3s ease both;
+}
+.dialog.flat{border:0;background:none;text-align:center;animation:none}
+.dialog .btn{margin-top:14px}
+.proc-text{font:600 16px var(--f-serif);letter-spacing:.12em;margin-top:10px}
+.pbar{width:160px;height:2px;background:var(--line);margin:16px auto 0;overflow:hidden}
+.pbar b{display:block;height:100%;width:100%;background:var(--ink);animation:pbar 1.2s ease-in-out infinite}
+@keyframes pbar{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pv img{display:block;width:100%;max-height:60vh;object-fit:contain;margin:12px 0;border:1px solid var(--line)}
+@keyframes dlg-up{from{transform:translateY(24px);opacity:0}}
+@media (min-width:600px){.overlay{align-items:center}.dialog{border:1px solid var(--ink)}}
+@media (prefers-reduced-motion:reduce){.dialog,.pbar b{animation:none}}

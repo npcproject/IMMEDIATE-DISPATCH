@@ -78,6 +78,12 @@
     <p>至於它最後會去哪裡，<br>本站不再追蹤。</p>
   </section>
 
+  <!-- E-2. 保存寄件收據 -->
+  <section class="save rv" aria-label="保存寄件收據">
+    <button id="btn-save" class="btn ghost" type="button"><span>保存寄件收據</span><small>SAVE RECEIPT</small></button>
+    <p class="fine" id="save-err" role="alert" hidden>收據生成失敗，請再按一次「保存寄件收據」重新操作。</p>
+  </section>
+
   <!-- F. 收據聲明 -->
   <section class="notice rv" aria-labelledby="no">
     <p class="label" id="no">NOTICE</p>
@@ -94,6 +100,26 @@
   </footer>
 
 </main>
+
+<!-- 收據生成中 -->
+<div id="proc" class="overlay solid" hidden role="status" aria-live="polite">
+  <div class="dialog flat">
+    <p class="label">PROCESSING</p>
+    <p class="proc-text">正在生成寄件收據……</p>
+    <div class="pbar"><b></b></div>
+  </div>
+</div>
+
+<!-- 收據圖片預覽（長按保存／下載） -->
+<div id="preview" class="overlay" hidden>
+  <div class="dialog pv" role="dialog" aria-modal="true" aria-label="收據圖片">
+    <p class="label">RECEIPT IMAGE</p>
+    <img id="pv-img" alt="寄件收據">
+    <p class="fine" id="pv-hint">請長按圖片，選擇「加入照片」或「儲存圖片」。</p>
+    <a id="pv-dl" class="btn" download="UNCLAIMED_2026_Immediate_Dispatch.png">下載 PNG</a>
+    <button id="pv-close" class="btn ghost" type="button">關閉</button>
+  </div>
+</div>
 <script src="immediate.js"></script>
 </body>
 </html>
