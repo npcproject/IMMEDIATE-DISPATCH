@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>寄件收據｜無人簽收 UNCLAIMED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="receipt.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <p class="boot__t">正在調閱貨件紀錄……<span>RETRIEVING RECORD</span></p>
+  <i class="boot__bar"></i>
+</div>
+
+<main class="sheet">
+
+  <!-- A. 系統識別 -->
+  <header class="sys rv">
+    <p class="sys__org">NPC project</p>
+    <p class="sys__ex">UNCLAIMED 2026</p>
+    <h1 class="sys__name">遺憾滯留所</h1>
+    <p class="sys__sub">貨件處理系統<br><span>DELIVERY MANAGEMENT SYSTEM</span></p>
+  </header>
+
+  <!-- B. 貨件狀態 -->
+  <section class="status rv" aria-labelledby="st">
+    <p class="label">DISPATCH COMPLETED</p>
+    <h2 class="status__zh" id="st">已完成寄件</h2>
+    <p class="status__note">本件貨物已離開本站。</p>
+    <div class="stamp" id="stamp" aria-hidden="true">
+      <span class="stamp__zh">已寄出</span>
+      <span class="stamp__en">DISPATCHED</span>
+      <span class="stamp__ln">遺憾滯留所 ／ 寄件窗口</span>
+    </div>
+  </section>
+
+  <!-- C. 數位寄件收據 -->
+  <section class="receipt rv" aria-labelledby="rc">
+    <p class="label" id="rc">DISPATCH RECEIPT</p>
+    <dl class="rows">
+      <div><dt>受理單位</dt><dd>遺憾滯留所</dd></div>
+      <div><dt>貨件類型</dt><dd>情感申報貨件</dd></div>
+      <div><dt>處理方式</dt><dd>立刻寄出</dd></div>
+      <div><dt>寄件人</dt><dd>收據持有人</dd></div>
+      <div><dt>目的地</dt><dd>未指定</dd></div>
+      <div><dt>目前狀態</dt><dd>已離開本站</dd></div>
+      <div><dt>後續處理</dt><dd>不再追蹤</dd></div>
+    </dl>
+    <div class="code" aria-hidden="true">
+      <i class="barcode"></i>
+      <p class="mono">DOC&nbsp;NO.&nbsp;UC-2026-IMMEDIATE</p>
+      <p class="code__n">此為本類寄件共用之文件識別碼，非個人貨件編號。</p>
+    </div>
+  </section>
+
+  <!-- D. 貨件處理紀錄 -->
+  <section class="history rv" aria-labelledby="hs">
+    <p class="label" id="hs">PROCESSING HISTORY</p>
+    <ol class="tl" id="tl">
+      <li><b>申報完成</b><span>DECLARATION RECEIVED</span></li>
+      <li><b>貨件受理</b><span>PACKAGE ACCEPTED</span></li>
+      <li><b>寄件確認</b><span>DISPATCH CONFIRMED</span></li>
+      <li><b>離開本站</b><span>DEPARTED</span></li>
+    </ol>
+  </section>
+
+  <!-- E. 寄件附註 -->
+  <section class="note rv" aria-labelledby="nt">
+    <p class="label" id="nt">DISPATCH NOTE</p>
+    <p>有些東西寄出去，<br>並不是因為已經不重要了。</p>
+    <p>只是從今天起，<br>不必再由你負責保管。</p>
+    <p>至於它最後會去哪裡，<br>本站不再追蹤。</p>
+  </section>
+
+  <!-- F. 收據聲明 -->
+  <section class="notice rv" aria-labelledby="no">
+    <p class="label" id="no">NOTICE</p>
+    <p>本收據為貨件處理完成之憑證。</p>
+    <p>本站不再追蹤貨件去向，<br>亦不另行通知抵達結果。</p>
+    <p>感謝您使用本所的寄件服務。</p>
+  </section>
+
+  <!-- G. 頁尾 -->
+  <footer class="foot rv">
+    <p>NPC project</p>
+    <p>2026《無人簽收 UNCLAIMED》</p>
+    <p class="foot__end">END OF RECORD</p>
+  </footer>
+
+</main>
+<script src="immediate.js"></script>
+</body>
+</html>
